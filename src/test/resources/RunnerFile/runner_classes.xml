@@ -1,0 +1,36 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Suite1" verbose="1">
+    <test name="Regression1">
+
+        <classes>
+            <class name="Class67_to_71_TestNGClass1.LoginTest">
+                <methods>
+
+                    <include name="verifyLogInSuccessful" />
+
+                </methods>
+
+            </class>
+
+            <class name="Class67_to_71_TestNGClass1.ProductDetailsPageTest">
+                <methods>
+
+                    <include name="verifyUserCanAddProduct" />
+
+                </methods>
+
+            </class>
+
+            <class name="Class67_to_71_TestNGClass1.CartTest">
+                <methods>
+
+                    <include name="verifyUserCanClickOnCheckout" />
+
+                </methods>
+
+            </class>
+        </classes>
+
+    </test>
+</suite>
