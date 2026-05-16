@@ -12,10 +12,6 @@ import java.util.List;
 
 public class HomePage extends BasePage {
 
-    public HomePage(WebDriver driver) {
-        super(driver);
-    }
-
     @FindBy(xpath = "//select[@class='product_sort_container']")
     WebElement filterDropdown;
 
@@ -40,19 +36,18 @@ public class HomePage extends BasePage {
 
     public boolean isProductSortedByPriceLowToHigh() {
         double previousPrice = 0;
-        boolean b = true;
+        boolean b = false;
 
         for (WebElement eachPrice : listOfPrices) {
             String priceText = eachPrice.getText().replace("$", ""); //All the price
             double currentPrice = Double.parseDouble(priceText); // Converting String to double
 
             if (currentPrice > previousPrice) {
-                b = false;
+                b = true;
             }
             previousPrice = currentPrice;
 
         }
         return b;
-
     }
 }

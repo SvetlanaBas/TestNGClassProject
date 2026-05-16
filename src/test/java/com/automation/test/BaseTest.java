@@ -1,6 +1,7 @@
 package com.automation.test;
 
 import com.automation.pages.*;
+import com.automation.utils.DriverUtils;
 import com.automation.utils.PropertyReaderUtils;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -13,7 +14,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class BaseTest {
-    WebDriver driver;
     LoginPage loginPage;
     HomePage homePage;
     ProductDetailPage productDetailPage;
@@ -26,33 +26,14 @@ public class BaseTest {
 
     @BeforeMethod
     public void setUp() {
-        ChromeOptions options = new ChromeOptions();
-        Map<String, Object> prefs = new HashMap<>();
-
-        prefs.put("credentials_enable_service", false);
-        prefs.put("profile.password_manager_enabled", false);
-        prefs.put("profile.password_manager_leak_detection", false);
-
-        options.setExperimentalOption("prefs", prefs);
-
-        propertyReaderUtils = new PropertyReaderUtils();
-        propertyReaderUtils.initProperty();
-
-        driver = new ChromeDriver(options);
-        driver.get(propertyReaderUtils.getProperty("url"));
-        driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
-
-        loginPage = new LoginPage(driver);
-        homePage = new HomePage(driver);
-        productDetailPage = new ProductDetailPage(driver);
-        cartPage= new CartPage(driver);
-        checkoutPage = new CheckoutPage(driver);
-        reviewPage = new ReviewPage(driver);
-        orderConfirmationPage = new OrderConfirmationPage(driver);
-
-
-
+        DriverUtils.createDriver();
+        loginPage = new LoginPage();
+        homePage = new HomePage();
+        productDetailPage = new ProductDetailPage();
+        cartPage= new CartPage();
+        checkoutPage = new CheckoutPage();
+        reviewPage = new ReviewPage();
+        orderConfirmationPage = new OrderConfirmationPage();
     }
 
     @AfterMethod

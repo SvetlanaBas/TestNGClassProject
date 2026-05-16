@@ -7,11 +7,6 @@ import org.openqa.selenium.support.FindBy;
 
 public class OrderConfirmationPage extends BasePage{
 
-
-    public OrderConfirmationPage(WebDriver driver) {
-        super(driver);
-    }
-
     @FindBy (xpath = "//h2[@class='complete-header']")
     WebElement successMsg;
 

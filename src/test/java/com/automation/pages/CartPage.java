@@ -7,10 +7,6 @@ import org.openqa.selenium.support.FindBy;
 
 public class CartPage extends BasePage{
 
-    public CartPage(WebDriver driver) {
-        super(driver);
-    }
-
     @FindBy(xpath = "//div[@class='inventory_item_name']")
     WebElement itemNameOnCart;
 

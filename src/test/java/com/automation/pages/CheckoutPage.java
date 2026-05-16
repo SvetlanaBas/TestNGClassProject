@@ -7,10 +7,6 @@ import org.openqa.selenium.support.FindBy;
 
 public class CheckoutPage extends BasePage {
 
-    public CheckoutPage(WebDriver driver) {
-        super(driver);
-    }
-
     @FindBy(id = "first-name")
     WebElement firstNameInput;
 

@@ -6,10 +6,6 @@ import org.openqa.selenium.support.FindBy;
 
 public class ReviewPage extends BasePage {
 
-    public ReviewPage(WebDriver driver) {
-        super(driver);
-    }
-
     @FindBy(xpath = "//div[@class='inventory_item_name']")
     WebElement itemNameOnCheckout;
 

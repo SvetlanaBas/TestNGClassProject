@@ -3,7 +3,7 @@ package com.automation.test;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class verifyProductsSortedByPriceLowToHigh extends BaseTest {
+public class VerifyProductsSortedByPriceLowToHigh extends BaseTest {
 
     @Test
     public void verifyProductsSortedByPriceLowToHigh() {
@@ -13,8 +13,6 @@ public class verifyProductsSortedByPriceLowToHigh extends BaseTest {
 
         homePage.selectFilterOption("Price (low to high)");
         Assert.assertTrue(homePage.isProductSortedByPriceLowToHigh());
-
-
 
     }
 

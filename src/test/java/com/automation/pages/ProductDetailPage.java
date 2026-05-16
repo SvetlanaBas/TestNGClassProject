@@ -15,10 +15,6 @@ public class ProductDetailPage extends BasePage{
     @FindBy(xpath="//span[@class='shopping_cart_badge']")
     WebElement shoppingCart;
 
-    public ProductDetailPage(WebDriver driver){
-        super(driver);
-    }
-
     public String getProductDetailPageTitle(){
         return productDetailsPageTitle.getText();
     }
